@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>校园论坛</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>🎓 校园论坛</h1>
+      <p>交流学习、生活与社团活动</p>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>发布新帖子</h2>
+        <form id="postForm" class="post-form">
+          <label>
+            标题
+            <input id="title" name="title" maxlength="50" required />
+          </label>
+          <label>
+            分类
+            <select id="category" name="category" required>
+              <option value="学习">学习</option>
+              <option value="二手闲置">二手闲置</option>
+              <option value="社团活动">社团活动</option>
+              <option value="失物招领">失物招领</option>
+            </select>
+          </label>
+          <label>
+            内容
+            <textarea id="content" name="content" rows="4" maxlength="500" required></textarea>
+          </label>
+          <button type="submit">发布</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <h2>帖子列表</h2>
+          <label>
+            筛选分类
+            <select id="filterCategory">
+              <option value="全部">全部</option>
+              <option value="学习">学习</option>
+              <option value="二手闲置">二手闲置</option>
+              <option value="社团活动">社团活动</option>
+              <option value="失物招领">失物招领</option>
+            </select>
+          </label>
+        </div>
+        <p id="statusBar" class="status" aria-live="polite"></p>
+        <ul id="postList" class="post-list"></ul>
+      </section>
+    </main>
+
+    <template id="postTemplate">
+      <li class="post-item">
+        <div class="post-head">
+          <h3 class="post-title"></h3>
+          <span class="post-category"></span>
+        </div>
+        <p class="post-content"></p>
+        <div class="post-meta">
+          <small class="post-time"></small>
+          <button class="like-btn" type="button">👍 <span>0</span></button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
